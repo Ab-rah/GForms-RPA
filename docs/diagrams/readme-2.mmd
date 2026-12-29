@@ -1,0 +1,7 @@
+flowchart TD
+    A(["Load a sandbox form"]) --> B["Check each fixed selector"]
+    B --> C{"All questions match?"}
+    C -->|Yes| D["Review the selected answers"]
+    C -->|No| E["Stop and update the test fixture"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309

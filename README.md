@@ -8,30 +8,23 @@ A Python/Selenium learning script that opens a specific Google Form in Chrome, c
 
 [Project guide and source map](./project.md)
 
+## Implementation notes
+
+Selectors identify positions on a specific form. Reordering questions can silently change which answers a click represents. Verify the mapping on a controlled copy with repetition disabled.
+
+[Inspect GForms.py](./GForms.py)
+
 ## How it works
 
-```mermaid
-flowchart TD
-    A[GForms.py] --> B[Chrome via Selenium<br/>+ webdriver-manager]
-    B --> C[Open form URL]
-    C --> D[Wait for & click<br/>each answer XPath]
-    D --> E[Submit]
-    E --> F{More<br/>iterations?}
-    F -- Yes --> G[Submit another response] --> D
-    F -- No --> H[Close browser]
-```
+![GForms-RPA — How it works](docs/diagrams/readme-1.png)
 
-## Workflow and verification
+[Open full-size diagram](docs/diagrams/readme-1.png) · [Mermaid source](docs/diagrams/readme-1.mmd)
 
-```mermaid
-flowchart TD
-    A(["Load a sandbox form"]) --> B["Check each fixed selector"]
-    B --> C{"All questions match?"}
-    C -->|Yes| D["Review the selected answers"]
-    C -->|No| E["Stop and update the test fixture"]
-    style A fill:#164e63,color:#fff,stroke:#0891b2
-    style C fill:#fef3c7,color:#78350f,stroke:#b45309
-```
+## Suggested offline review
+
+![GForms-RPA — Suggested offline review](docs/diagrams/readme-2.png)
+
+[Open full-size diagram](docs/diagrams/readme-2.png) · [Mermaid source](docs/diagrams/readme-2.mmd)
 
 **Suggested check** — Use only a form you control. Check one response manually with repetition disabled. Reordering two questions should trigger a selector review before any further submissions.
 
@@ -85,10 +78,6 @@ python GForms.py
 
 ## Component architecture
 
-```mermaid
-flowchart TD
-    A["Form script"] --> B["Selenium driver"]
-    B --> C["Chrome browser"]
-    C --> D["Google Forms"]
-    style B fill:#164e63,color:#fff,stroke:#0891b2
-```
+![GForms-RPA — Component architecture](docs/diagrams/readme-3.png)
+
+[Open full-size diagram](docs/diagrams/readme-3.png) · [Mermaid source](docs/diagrams/readme-3.mmd)
