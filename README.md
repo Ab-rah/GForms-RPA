@@ -6,10 +6,12 @@ A Python/Selenium learning script that opens a specific Google Form in Chrome, c
 >
 > **Responsible use:** Only automate forms you own or have permission to test. Repeated automated submissions can distort survey results and may violate the form owner's or Google's terms.
 
+[Project guide and source map](./project.md)
+
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[GForms.py] --> B[Chrome via Selenium<br/>+ webdriver-manager]
     B --> C[Open form URL]
     C --> D[Wait for & click<br/>each answer XPath]
@@ -18,6 +20,20 @@ flowchart LR
     F -- Yes --> G[Submit another response] --> D
     F -- No --> H[Close browser]
 ```
+
+## Workflow and verification
+
+```mermaid
+flowchart TD
+    A(["Load a sandbox form"]) --> B["Check each fixed selector"]
+    B --> C{"All questions match?"}
+    C -->|Yes| D["Review the selected answers"]
+    C -->|No| E["Stop and update the test fixture"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309
+```
+
+**Suggested check** — Use only a form you control. Check one response manually with repetition disabled. Reordering two questions should trigger a selector review before any further submissions.
 
 ## What it demonstrates
 
@@ -66,3 +82,13 @@ python GForms.py
 - Answers are hard-coded clicks — there is no data-driven input (CSV/Excel) or text-field handling.
 - Fixed `time.sleep()` calls sit alongside the explicit waits.
 - No headless mode, reporting, or per-submission verification beyond console prints.
+
+## Component architecture
+
+```mermaid
+flowchart TD
+    A["Form script"] --> B["Selenium driver"]
+    B --> C["Chrome browser"]
+    C --> D["Google Forms"]
+    style B fill:#164e63,color:#fff,stroke:#0891b2
+```
