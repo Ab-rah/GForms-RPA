@@ -1,65 +1,68 @@
+# Google Forms Automation with Selenium
 
-# Automated Google Forms Submission
+A Python/Selenium learning script that opens a specific Google Form in Chrome, clicks through a fixed set of multiple-choice answers using XPath selectors, submits the form, and repeats the cycle a set number of times via the "submit another response" link.
 
-This Python script automates the process of filling out and submitting a Google Form multiple times using Selenium WebDriver.
+> **Status:** Early RPA learning experiment (2024), tied to one particular form's layout. Kept as a record of Selenium practice — not a general-purpose form tool.
+>
+> **Responsible use:** Only automate forms you own or have permission to test. Repeated automated submissions can distort survey results and may violate the form owner's or Google's terms.
 
-## Features
+## How it works
 
-- **Form Filling**: Automatically fills out specific elements of the Google Form.
-- **Submission**: Submits the form and waits for confirmation.
-- **Looping**: Iteratively submits the form multiple times.
+```mermaid
+flowchart LR
+    A[GForms.py] --> B[Chrome via Selenium<br/>+ webdriver-manager]
+    B --> C[Open form URL]
+    C --> D[Wait for & click<br/>each answer XPath]
+    D --> E[Submit]
+    E --> F{More<br/>iterations?}
+    F -- Yes --> G[Submit another response] --> D
+    F -- No --> H[Close browser]
+```
 
-## Requirements
+## What it demonstrates
 
-- Python 3.6 or higher
-- `selenium` library (`pip install selenium`)
-- Chrome browser
-- ChromeDriver compatible with your Chrome browser version (automatically managed by `webdriver_manager`)
+- Driving Chrome with Selenium WebDriver, with ChromeDriver installed automatically by `webdriver_manager`
+- Explicit waits (`WebDriverWait` + `expected_conditions`) instead of relying only on fixed sleeps
+- Locating form controls by XPath and clicking radio-style options
+- A repeat loop with basic `try/except` error reporting and guaranteed browser cleanup in `finally`
 
-## Installation
+## Tech stack
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/google-forms-automation.git
-   cd google-forms-automation
-   ```
+- Python 3
+- Selenium WebDriver
+- webdriver-manager
+- Google Chrome
 
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Setup
+
+```bash
+pip install selenium webdriver-manager
+```
+
+There is no `requirements.txt` in the repository, so install the two packages above manually.
 
 ## Usage
 
-1. Modify `fillForms(driver)` function in `google_forms_automation.py` to fill out the Google Form according to your specific requirements.
+1. In `GForms.py`, set the form `url` in `main()` to a form you are authorised to automate.
+2. Update the XPaths in `fillForms()` to match that form's questions — the committed selectors only match the original form.
+3. Adjust the iteration count in `main()` (currently 10).
+4. Run:
 
-2. Run the script `google_forms_automation.py`:
+```bash
+python GForms.py
+```
 
-   ```bash
-   python google_forms_automation.py
-   ```
+## Project structure
 
-   - The script opens the Google Form URL specified (`url` variable in `main()` function).
-   - It fills out the form repeatedly (`for` loop in `main()`) and submits it each time.
+```text
+.
+├── GForms.py    # fillForms() answers + submits; main() loops the cycle
+└── README.md
+```
 
-## Script Workflow
+## Limitations
 
-1. **Setup**: Sets up the Chrome WebDriver with necessary options (`--window-size=1920,1080`).
-2. **Form Access**: Opens the specified Google Form URL (`url` variable).
-3. **Form Filling**: Iteratively fills out form elements using Selenium WebDriver.
-4. **Submission**: Submits the form after filling it out.
-5. **Loop**: Repeats the above steps for the specified number of iterations (`for` loop in `main()`).
-6. **Cleanup**: Closes the WebDriver and quits the browser.
-
-## Notes
-
-- **WebDriver Manager**: Uses `ChromeDriverManager` from `webdriver_manager` to automatically manage the ChromeDriver executable.
-- **Sleep Intervals**: Includes `time.sleep()` calls to ensure elements are fully loaded before interaction. Adjust these intervals based on your network speed and system performance.
-- **Error Handling**: Basic error handling (`try...except`) is implemented to catch and print any exceptions during form filling and submission.
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
-
+- Selectors are brittle absolute/ID-based XPaths; any change to the form breaks the script.
+- Answers are hard-coded clicks — there is no data-driven input (CSV/Excel) or text-field handling.
+- Fixed `time.sleep()` calls sit alongside the explicit waits.
+- No headless mode, reporting, or per-submission verification beyond console prints.
